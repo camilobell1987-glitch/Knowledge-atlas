@@ -1,0 +1,117 @@
+/* Makes widths include padding and borders, so sizes add up as you'd expect */
+* { box-sizing: border-box; }
+
+/* The whole page */
+body {
+  margin: 0;                            /* Removes the browser's default gap around the edge */
+  font-family: system-ui, sans-serif;   /* Uses your computer's standard font */
+  line-height: 1.5;                     /* Spaces out lines so text is easy to read */
+  color: #10201e;                       /* Dark text */
+  background: #f3f6f5;                  /* Pale grey-green background */
+}
+
+/* The top bar */
+header {
+  display: flex;                        /* Lines the title and buttons up in a row */
+  flex-wrap: wrap;                      /* Lets them wrap onto a new line on small screens */
+  gap: 8px;                             /* Space between items */
+  align-items: center;                  /* Centres items vertically */
+  padding: 16px 24px;                   /* Space inside the bar: top/bottom, left/right */
+  background: #0f4c4a;                  /* Deep teal */
+  color: white;                         /* White text */
+}
+
+/* The title: "auto" on the right pushes the buttons to the far side */
+header h1 { margin: 0 auto 0 0; font-size: 28px; }
+
+/* All buttons, plus the Restore label made to look like one */
+button, .button {
+  font: inherit;                        /* Uses the page font instead of the browser's */
+  padding: 8px 14px;                    /* Space inside the button */
+  border: 1px solid #c9d3d1;            /* Thin grey border */
+  border-radius: 8px;                   /* Rounded corners */
+  background: white;
+  color: #10201e;
+  cursor: pointer;                      /* Shows a hand when you hover */
+}
+
+/* The main area */
+main {
+  display: grid;                        /* Lays things out in columns */
+  grid-template-columns: 280px 1fr;     /* A 280-pixel sidebar, then the rest of the width */
+  gap: 24px;                            /* Space between the columns */
+  max-width: 1100px;                    /* Stops it getting too wide on big screens */
+  margin: 0 auto;                       /* Centres it */
+  padding: 24px;
+}
+
+/* Only on screens narrower than 700 pixels, like phones */
+@media (max-width: 700px) {
+  main { grid-template-columns: 1fr; }  /* One column: sidebar on top, note below */
+}
+
+/* The search box */
+#search {
+  width: 100%;                          /* Fills the sidebar */
+  padding: 10px;
+  font: inherit;
+  border: 1px solid #c9d3d1;
+  border-radius: 8px;
+}
+
+/* The note list: removes bullet points and the default indent */
+#note-list { list-style: none; padding: 0; }
+
+/* Each note in the list */
+#note-list button {
+  width: 100%;                          /* Full width of the sidebar */
+  text-align: left;                     /* Text starts on the left */
+  border: 0;                            /* No box around it... */
+  border-bottom: 1px solid #dbe3e1;     /* ...just a line underneath */
+  border-radius: 0;                     /* Square corners */
+  background: none;                     /* See-through */
+}
+
+/* The open note in the list: white background and bold */
+#note-list button.current { background: white; font-weight: 600; }
+
+/* The note area: a white card with rounded corners */
+#view { background: white; border-radius: 12px; padding: 24px; }
+
+/* The small coloured type label */
+.type {
+  font-size: 12px;
+  font-weight: 600;                     /* Semi-bold */
+  color: white;
+  padding: 2px 8px;
+  border-radius: 999px;                 /* Fully rounded ends: a pill shape */
+}
+/* One colour per type; JavaScript adds these class names */
+.type-Place  { background: #3a9ad9; }   /* Blue */
+.type-Person { background: #e0507a; }   /* Pink */
+.type-Event  { background: #ef6a3f; }   /* Orange */
+.type-Era    { background: #c9971c; }   /* Gold */
+.type-Theme  { background: #2aa198; }   /* Teal */
+.type-Source { background: #8a94a6; }   /* Grey */
+
+/* Links to notes that exist */
+.link { color: #e4572e; }
+/* Links to notes that don't exist yet: grey and dashed */
+.link.missing { color: #889; text-decoration-style: dashed; }
+
+/* Each label in the editor sits on its own line, in bold */
+form label { display: block; margin-bottom: 12px; font-weight: 600; }
+
+/* The editor's text boxes and dropdown */
+form input, form select, form textarea {
+  display: block;                       /* Each on its own line under its label */
+  width: 100%;                          /* Full width */
+  margin-top: 4px;                      /* Small gap below the label */
+  padding: 8px;
+  font: inherit;
+  border: 1px solid #c9d3d1;
+  border-radius: 8px;
+}
+
+/* Hints and empty messages in grey */
+.hint, .empty { color: #667; }

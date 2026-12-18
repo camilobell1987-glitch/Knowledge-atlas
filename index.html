@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- The line above tells the browser this is a modern HTML page -->
+<!-- The whole page; lang="en" says it's in English -->
+<html lang="en">
+<!-- The head holds settings, not visible content -->
+<head>
+  <!-- Lets the page show any character, like é or – -->
+  <meta charset="utf-8">
+  <!-- Makes the page fit phone screens instead of shrinking -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The text shown on the browser tab -->
+  <title>My knowledge atlas</title>
+  <!-- Loads the styles from style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- The body holds everything you see -->
+<body>
+  <!-- The top bar -->
+  <header>
+    <!-- The app's title -->
+    <h1>My knowledge atlas</h1>
+    <!-- Starts a new note (wired up in Step 7) -->
+    <button id="new-btn">New note</button>
+    <!-- Downloads a backup file (wired up in Step 9) -->
+    <button id="export-btn">Back up</button>
+    <!-- A label styled as a button; clicking it opens the hidden file picker inside -->
+    <label class="button">Restore
+      <!-- Picks a backup file to load; hidden so only the label shows -->
+      <input id="import-input" type="file" accept=".json" hidden>
+    </label>
+  </header>
+
+  <!-- The main area: sidebar on the left, note on the right -->
+  <main>
+    <!-- The sidebar -->
+    <aside>
+      <!-- The search box -->
+      <input id="search" type="search" placeholder="Search notes">
+      <!-- An empty list that JavaScript fills with your notes -->
+      <ul id="note-list"></ul>
+    </aside>
+    <!-- Where a note or the editor appears -->
+    <section id="view"></section>
+  </main>
+
+  <!-- Loads the code last, so the page above already exists when it runs -->
+  <script src="app.js"></script>
+</body>
+</html>
